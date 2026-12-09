@@ -80,3 +80,27 @@ probabilities1 = exp_logits1 / exp_logits1_sum
 print(f"Probabilities1 and its shape: {probabilities1}, {probabilities1.shape}")
 
 """
+
+## ===== IMPLWEMENTING THE CROSS ENTROPY LOSS FUNCTION ======
+
+# Actual label: Dog
+true_labels = np.array([[0,1]], dtype=np.float32)
+
+# Cross Entropy Loss Function
+def cross_entropy_loss(probabilities, true_labels):
+
+    log_probabilities = np.log(probabilities)
+
+    each_sample_loss = true_labels * log_probabilities
+
+    # Compute the mean loss across all samples
+    loss = -np.sum(each_sample_loss, axis=1, keepdims=True)
+
+    return loss
+
+loss = cross_entropy_loss(probabilities, true_labels)
+
+print("\n--- CROSS ENTROPY LOSS ---")
+print(f"Actual label: {true_labels}")
+print(f"Predictions: {probabilities}")
+print(f"Loss: {loss}")
