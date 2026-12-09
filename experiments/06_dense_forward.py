@@ -1,3 +1,4 @@
+# pyrefly: ignore [missing-import]
 import numpy as np
 
 # Input features.
@@ -22,3 +23,60 @@ print("Weight shape:", W.shape)
 print("Bias shape:", b.shape)
 print("Output shape:", Z.shape)
 print("Logits:", Z)
+
+# Let's implement the Softmax function to convert raw logit scores into probabilities.
+def softmax(logits):
+
+    # Find nthe maximum logit for numerical stability
+    max_logits = np.max(logits, axis=1, keepdims=True)
+
+    # Compute the exponentials of the logits after subtracting the max logit for numerical stability
+    exp_logits = np.exp(logits - max_logits) # Subtract for max numerical stability
+
+    # Compute the sum of the exponentials along the classes axis
+    exp_logits_sum = np.sum(exp_logits, axis=1, keepdims=True)
+
+    # Compute the probabilities by dividing the exponentials by their sum
+    probabilities = exp_logits/exp_logits_sum
+
+    return probabilities
+
+
+# ==========================================
+#  SOFTMAX - FORWARD PASS
+# ==========================================
+
+probabilities = softmax(Z)
+
+print("\n--- SOFTMAX ---")
+print(f"Probabilities: {probabilities}")
+print(f"Probability shape: {probabilities.shape}")
+print(f"Probability sum: {np.sum(probabilities, axis=1)}")
+
+
+
+## ======  DEMO TEST FOR SOFT MAX FUNCTION  ======
+
+"""
+
+# Checking the softmax function with a sample input
+logits1 = np.array([[2.1, 3.9]], dtype=np.float32)
+print(f"Logits1 Shape: {logits1.shape}")
+
+max_logits1 = np.max(logits1, axis=1, keepdims=True)
+print(f"Max Logits1 and its Shape: {max_logits1}, {max_logits1.shape}")
+
+exp_logits1 = np.exp(logits1 - max_logits1)
+print(f"Exp_logits1 and its Shape:  {exp_logits1}, {exp_logits1.shape}")
+
+exp_logits1_sum = np.sum(
+    exp_logits1,
+    axis=1,
+    keepdims=True
+)
+print(f"Exp_logits1_sum and its shape: {exp_logits1_sum}, {exp_logits1_sum.shape}")
+
+probabilities1 = exp_logits1 / exp_logits1_sum
+print(f"Probabilities1 and its shape: {probabilities1}, {probabilities1.shape}")
+
+"""
