@@ -89,12 +89,15 @@ true_labels = np.array([[0,1]], dtype=np.float32)
 # Cross Entropy Loss Function
 def cross_entropy_loss(probabilities, true_labels):
 
-    log_probabilities = np.log(probabilities)
+    log_probabilities = np.log(probabilities + 1e-15)  # Adding a small value to avoid log(0). As log(0) is undefined, we add a small value to avoid numerical instability.
 
     each_sample_loss = true_labels * log_probabilities
 
     # Compute the mean loss across all samples
-    loss = -np.sum(each_sample_loss, axis=1, keepdims=True)
+    # When we have a batch of images, say 32 images, we will generally average their individual losses:
+    loss = -np.mean(
+    np.sum(each_sample_loss, axis=1)
+    )
 
     return loss
 
@@ -104,3 +107,41 @@ print("\n--- CROSS ENTROPY LOSS ---")
 print(f"Actual label: {true_labels}")
 print(f"Predictions: {probabilities}")
 print(f"Loss: {loss}")
+
+
+# ==========================================
+# BACKPROPAGATION THROUGH DENSE LAYER
+# ==========================================
+
+# Gradient with respect to logits.
+delta = probabilities - true_labels
+
+# Gradient of loss with respect to weights.
+dW = X.T @ delta
+
+# Gradient of loss with respect to biases.
+db = delta
+
+print("\n--- DENSE LAYER GRADIENTS ---")
+print(f"Delta: {delta}")
+print(f"Delta shape: {delta.shape}")
+
+print("\nWeight gradients:")
+print(dW)
+print(f"Weight gradient shape: {dW.shape}")
+
+print("\nBias gradients:")
+print(db)
+print(f"Bias gradient shape: {db.shape}")
+
+learning_rate = 0.1
+# Update weights and biases.
+
+W -= (learning_rate) * dW
+b -= (learning_rate) * db
+
+print("\nUpdated weights:")
+print(W)
+
+print("\nUpdated biases:")
+print(b)
