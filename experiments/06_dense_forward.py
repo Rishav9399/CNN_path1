@@ -145,3 +145,26 @@ print(W)
 
 print("\nUpdated biases:")
 print(b)
+
+
+# ==========================================
+# SECOND FORWARD PASS
+# ==========================================
+
+Z_new = X @ W + b
+
+probabilities_new = softmax(Z_new)
+
+loss_new = cross_entropy_loss(
+    probabilities_new,
+    true_labels
+)
+
+print("\n--- AFTER GRADIENT DESCENT ---")
+print(f"New logits: {Z_new}")
+print(f"New probabilities: {probabilities_new}")
+print(f"New loss: {loss_new}")
+
+print("\n--- LOSS COMPARISON ---")
+print(f"Old loss: {loss}")
+print(f"New loss: {loss_new}")
