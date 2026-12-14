@@ -83,12 +83,11 @@ Use this section to make the learning progress visible:
 
 | Stage | What I learned / result |
 | --- | --- |
-| Dataset and labels | _Add notes_ |
-| Preprocessing | _Add notes_ |
-| Baseline model | _Add model details_ |
-| Training | _Add settings and observations_ |
-| Evaluation | _Add metrics and mistakes observed_ |
-| Experiments | _Add each change and its result_ |
+| Dataset and labels |  |
+| Preprocessing |  |
+| Baseline model |  |
+| Training |   |
+| Experiments |  |
 
 ## Key takeaways
 
