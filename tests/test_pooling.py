@@ -145,22 +145,35 @@ def test_max_pool_2d_pool_size_too_large():
     with pytest.raises(ValueError):
         max_pool_2d(feature_map, pool_size=5, stride=2)
 
-def test_max_pool_3d_pool_size_too_large():
+def test_max_pool_3d_pool_size_too_large(feature_map_3d):
     
-    feature_map = np.array([
-            [
-                [1, 10], [3, 30], [2, 20], [4, 40]
-            ],
-            [
-                [5, 50], [6, 60], [7, 70], [8, 80]
-            ],
-            [
-                [9, 90], [2, 20], [1, 10], [3, 30]
-            ],
-            [
-                [4, 40], [5, 50], [6, 60], [7, 70]
-            ]
-        ])
+    with pytest.raises(ValueError):
+        max_pool(feature_map_3d, pool_size=10, stride=2)
+
+## PARAMETERIZATION ==> [ Run the same test logic against multiple inputs. ]
+# We can reuse the function with different Inputs.
+@pytest.mark.parametrize(
+    "pool_size, stride",
+    [
+        (0, 2),
+        (2, 0),
+        (5, 2)
+    ]
+)
+def test_invalid_pooling(feature_map_2d, pool_size, stride):
 
     with pytest.raises(ValueError):
-        max_pool(feature_map, pool_size=10, stride=2)
+        max_pool_2d(feature_map_2d, pool_size, stride)
+
+@pytest.mark.parametrize(
+    "pool_size, stride",
+    [
+        (0, 2),
+        (2, 0),
+        (5, 2)
+    ]
+)
+def test_invalid_pooling_3d(feature_map_3d, pool_size, stride):
+
+    with pytest.raises(ValueError):
+            max_pool(feature_map_3d, pool_size, stride)
