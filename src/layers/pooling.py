@@ -4,14 +4,17 @@ import numpy as np
 
 def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
+    if pool_size > feature_map.shape[0] or pool_size > feature_map.shape[1]:
+        raise ValueError("Pool size cannot exceed the feature map dimensions.")
+
     if stride < 1:
         raise ValueError("Stride must be at least 1.")
 
     if pool_size < 1:
         raise ValueError("Pool size must be at least 1.")
 
-    if pool_size > feature_map.shape[0] or pool_size > feature_map.shape[1]:
-        raise ValueError("Pool size cannot exceed the feature map dimensions.")
+    if feature_map.ndim != 2:
+            raise ValueError("Expected a 2D feature map (height, width).")
 
     output_height = ( feature_map.shape[0] - pool_size ) // stride + 1
     output_width = ( feature_map.shape[1] - pool_size ) // stride + 1
@@ -41,6 +44,9 @@ def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
 def max_pool(feature_map, pool_size = 2, stride = 1):
 
+    if pool_size > feature_map.shape[0] or pool_size > feature_map.shape[1]:
+        raise ValueError("Pool size cannot exceed the feature map dimensions.")
+
     if stride < 1:
         raise ValueError("Stride must be at least 1.")
 
@@ -49,9 +55,6 @@ def max_pool(feature_map, pool_size = 2, stride = 1):
 
     if feature_map.ndim != 3:
         raise ValueError("Expected a 3D feature map (height, width, channels).")
-    
-    if pool_size > feature_map.shape[0] or pool_size > feature_map.shape[1]:
-        raise ValueError("Pool size cannot exceed the feature map dimensions.")
     
     output_height = ( feature_map.shape[0] - pool_size ) // stride + 1
     output_width = ( feature_map.shape[1] - pool_size ) // stride + 1
