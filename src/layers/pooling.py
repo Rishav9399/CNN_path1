@@ -1,8 +1,8 @@
 import numpy as np
 
 
-"""
-def max_pool(feature_map, pool_size = 2,stride = 2):
+
+def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
     output_height = ( feature_map.shape[0] - pool_size ) // stride + 1
     output_width = ( feature_map.shape[1] - pool_size ) // stride + 1
@@ -27,7 +27,7 @@ def max_pool(feature_map, pool_size = 2,stride = 2):
 
     return output
 
-"""
+
 
 
 def max_pool(feature_map, pool_size = 2, stride = 1):
