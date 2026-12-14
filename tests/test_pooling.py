@@ -177,3 +177,15 @@ def test_invalid_pooling_3d(feature_map_3d, pool_size, stride):
 
     with pytest.raises(ValueError):
             max_pool(feature_map_3d, pool_size, stride)
+
+
+def test_max_pool_2d_window_equals_input(feature_map_2d):
+
+   
+    actual = max_pool_2d(feature_map_2d, pool_size=4, stride=1)
+    expected = np.array([[9]])
+
+    np.testing.assert_array_equal(actual, expected)
+
+    assert actual.shape == (1, 1)
+        
