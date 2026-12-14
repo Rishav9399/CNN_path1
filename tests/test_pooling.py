@@ -188,4 +188,19 @@ def test_max_pool_2d_window_equals_input(feature_map_2d):
     np.testing.assert_array_equal(actual, expected)
 
     assert actual.shape == (1, 1)
+
+def test_max_pool_2d_pool_size_one(feature_map_2d):
+
+   
+    actual = max_pool_2d(feature_map_2d, pool_size=1, stride=1)
+    expected = np.array([
+        [1, 3, 2, 4],
+        [5, 6, 7, 8],
+        [9, 2, 1, 3],
+        [4, 5, 6, 7]
+    ])
+
+    np.testing.assert_array_equal(actual, expected)
+
+    assert actual.shape == (4, 4)
         
