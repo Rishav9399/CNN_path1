@@ -23,7 +23,7 @@ def max_pool_2d(feature_map, pool_size = 2,stride = 2):
                 start_col : start_col + pool_size
             ]
 
-            output[i, j, :] = np.max(region)
+            output[i, j] = np.max(region)
 
     return output
 
