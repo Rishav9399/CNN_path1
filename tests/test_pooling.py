@@ -2,17 +2,15 @@ import pytest
 import numpy as np
 from src.layers.pooling import max_pool_2d, max_pool
 
-def test_max_pool_2d():
-    # Arrange: Prepare input
-    feature_map = np.array([
-        [1,  3,  2,  4],
-        [5,  6,  7,  8],
-        [9,  2,  1,  3],
-        [4,  5,  6,  7]
-    ])
+"""
+def test_fixture_execution(feature_map_2d):
+    assert feature_map_2d.shape == (4, 4)
+"""
+
+def test_max_pool_2d(feature_map_2d):
 
     # Act: Execute the function
-    actual = max_pool_2d(feature_map, pool_size=2, stride=2)
+    actual = max_pool_2d(feature_map_2d, pool_size=2, stride=2)
 
     # Assert: Define and verify expected output
     expected = np.array([
@@ -135,7 +133,7 @@ def test_max_pool_3d_invalid_stride():
     with pytest.raises(ValueError):
         max_pool(feature_map, pool_size=2, stride=0)
 
-def test_map_pool_2d_pool_size_too_large():
+def test_max_pool_2d_pool_size_too_large():
 
     feature_map = np.array([
             [1,  3,  2,  4],
