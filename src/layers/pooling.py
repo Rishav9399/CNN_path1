@@ -35,6 +35,9 @@ def max_pool(feature_map, pool_size = 2, stride = 1):
     output_height = ( feature_map.shape[0] - pool_size ) // stride + 1
     output_width = ( feature_map.shape[1] - pool_size ) // stride + 1
 
+    if feature_map.ndim != 3:
+        raise ValueError("Expected a 3D feature map (height, width, channels).")
+
     channels = feature_map.shape[2]
 
     ## For 3D Feature Map Implementation.
