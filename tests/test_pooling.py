@@ -1,0 +1,136 @@
+import pytest
+import numpy as np
+from src.layers.pooling import max_pool_2d, max_pool
+
+def test_max_pool_2d():
+    # Arrange: Prepare input
+    feature_map = np.array([
+        [1,  3,  2,  4],
+        [5,  6,  7,  8],
+        [9,  2,  1,  3],
+        [4,  5,  6,  7]
+    ])
+
+    # Act: Execute the function
+    actual = max_pool_2d(feature_map, pool_size=2, stride=2)
+
+    # Assert: Define and verify expected output
+    expected = np.array([
+        [6, 8],
+        [9, 7]
+    ])
+
+    np.testing.assert_array_equal(actual, expected)
+
+def test_max_pool_3d():
+
+    feature_map = np.array([
+        [
+            [1, 10], [3, 30], [2, 20], [4, 40]
+        ],
+        [
+            [5, 50], [6, 60], [7, 70], [8, 80]
+        ],
+        [
+            [9, 90], [2, 20], [1, 10], [3, 30]
+        ],
+        [
+            [4, 40], [5, 50], [6, 60], [7, 70]
+        ]
+    ])
+
+    # Act: Execute the function
+    actual = max_pool(feature_map, pool_size=2, stride=2)
+    
+    # Assert: Define and verify expected output
+    expected = np.array([
+        [
+            [6, 60], [8, 80]
+        ],
+        [
+            [9, 90], [7, 70]
+        ]
+    ])
+    
+    np.testing.assert_array_equal(actual, expected)
+    assert actual.shape == (2, 2, 2)
+
+
+def test_max_pool_2d_invalid_pool_size():
+    
+    feature_map = np.array([
+        [1,  3,  2,  4],
+        [5,  6,  7,  8],
+        [9,  2,  1,  3],
+        [4,  5,  6,  7]
+    ])
+
+    with pytest.raises(ValueError):
+        max_pool_2d(feature_map, pool_size=0, stride=2)
+
+def test_max_pool_2d_invalid_stride():
+
+    feature_map = np.array([
+        [1,  3,  2,  4],
+        [5,  6,  7,  8],
+        [9,  2,  1,  3],
+        [4,  5,  6,  7]
+    ])
+
+    with pytest.raises(ValueError):
+        max_pool_2d(feature_map, pool_size=2, stride=0)
+
+def test_max_pool_2d_invalid_dimensions():
+
+    feature_map = np.zeros((4, 4, 2))
+
+    with pytest.raises(ValueError):
+        max_pool_2d(feature_map, pool_size=2, stride=2)
+
+def test_max_pool_3d_invalid_dimensions():
+
+    feature_map = np.zeros((4, 4))
+
+    with pytest.raises(ValueError):
+        max_pool(feature_map, pool_size=2, stride=2)
+
+
+def test_max_pool_3d_invalid_pool_size():
+    
+    feature_map = np.array([
+            [
+                [1, 10], [3, 30], [2, 20], [4, 40]
+            ],
+            [
+                [5, 50], [6, 60], [7, 70], [8, 80]
+            ],
+            [
+                [9, 90], [2, 20], [1, 10], [3, 30]
+            ],
+            [
+                [4, 40], [5, 50], [6, 60], [7, 70]
+            ]
+        ])
+
+    with pytest.raises(ValueError):
+        max_pool(feature_map, pool_size=0, stride=2)
+
+def test_max_pool_3d_invalid_stride():
+    
+    feature_map = np.array([
+            [
+                [1, 10], [3, 30], [2, 20], [4, 40]
+            ],
+            [
+                [5, 50], [6, 60], [7, 70], [8, 80]
+            ],
+            [
+                [9, 90], [2, 20], [1, 10], [3, 30]
+            ],
+            [
+                [4, 40], [5, 50], [6, 60], [7, 70]
+            ]
+        ])
+
+    with pytest.raises(ValueError):
+        max_pool(feature_map, pool_size=2, stride=0)

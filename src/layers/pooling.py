@@ -46,7 +46,7 @@ def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 def max_pool(feature_map, pool_size = 2, stride = 1):
 
     if feature_map.ndim != 3:
-        raise ValueError("Expected a 3D feature map (height, width).")
+        raise ValueError("Expected a 3D feature map (height, width, channels).")
 
     if pool_size < 1:
         raise ValueError("Pool size must be at least 1.")
