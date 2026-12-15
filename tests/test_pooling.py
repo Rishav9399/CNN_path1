@@ -149,3 +149,37 @@ def test_max_pool_2d_backward_non_overlapping(feature_map_2d):
     ])
 
     np.testing.assert_array_equal(actual, expected)
+
+def test_max_pool_2d_backward_overlapping():
+
+    feature_map = np.array([
+        [1, 3, 2],
+        [5, 6, 7],
+        [9, 2, 1]
+    ])
+
+    dL_doutput = np.array([
+        [10, 20],
+        [30, 40]
+    ])
+
+    _, max_positions = max_pool_2d(
+        feature_map,
+        pool_size=2,
+        stride=1
+    )
+
+    actual = max_pool_2d_backward(
+        dL_doutput,
+        max_positions,
+        input_shape=feature_map.shape
+    )
+
+    expected = np.array([
+        [0,  0,  0],
+        [0, 10, 60],
+        [30, 0,  0]
+    ])
+
+    np.testing.assert_array_equal(actual, expected)
+    
