@@ -1,4 +1,5 @@
 import numpy as np
+from typing import List, Tuple
 
 def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
@@ -90,6 +91,26 @@ def max_pool(feature_map, pool_size = 2, stride = 1):
             output[i, j, :] = np.max(region, axis=(0, 1))
 
     return output
+
+## [ FORWARD_CACHE ==> BACKWARD-GRADIENT ] 2D WORKFLOW.
+def max_pool_2d_backward(dL_doutput, max_positions, input_shape) -> List[int]:
+
+    gradient_array = np.zeros(input_shape)
+
+    output_height = (dL_doutput.shape[0])
+    output_width = (dL_doutput.shape[1])
+
+    for i in range(output_height):
+        for j in range(output_width):
+            # [ += ] -> for the overlapping cases where Gradiuent will be added if the input position is same.
+
+            # gradient_array[tuple(max_positions[i, j])] += dL_doutput[i, j]
+
+            global_row, global_col = max_positions[i, j]
+            gradient_array[global_row, global_col] += dL_doutput[i, j]
+
+    return gradient_array
+
 
 ## Check If the 2D pooling working correctly as i added the 
 feature_map = np.array([
