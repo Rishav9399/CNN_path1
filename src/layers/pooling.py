@@ -93,16 +93,15 @@ def max_pool(feature_map, pool_size = 2, stride = 1):
 
 ## Check If the 2D pooling working correctly as i added the 
 feature_map = np.array([
-    [1, 3, 2, 4],
-    [5, 6, 7, 8],
-    [9, 2, 1, 3],
-    [4, 5, 6, 7]
+    [1, 3, 2],
+    [5, 6, 7],
+    [9, 2, 1]
 ])
 
 pooled_output, max_positions = max_pool_2d(
     feature_map,
     pool_size=2,
-    stride=2
+    stride=1
 )
 
 print("Pooled output:\n", pooled_output)

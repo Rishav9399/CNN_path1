@@ -1,4 +1,4 @@
-import numpy as np
+
 
 """
 # Create the matrix A above.
@@ -101,7 +101,7 @@ dL_doutput = np.array([
     [30, 40]
 ])
 
-
+"""
 def max_pool_2d_backward(dL_doutput, feature_map, pool_size=2, stride=2):
 
     gradient_array = np.zeros_like(feature_map)
@@ -145,3 +145,43 @@ global_grad_array, local_position_array = max_pool_2d_backward(dL_doutput, featu
 
 print(f"Local Max Positions are:\n {local_position_array}")
 print(f"Global Gradient Array:\n {global_grad_array}")
+"""
+
+from src.layers.pooling import max_pool_2d
+
+
+## [ FORWARD_CACHE ==> BACKWARD-GRADIENT ] WORKFLOW.
+def max_pool_2d_backward(dL_doutput, max_positions, input_shape):
+
+    gradient_array = np.zeros(input_shape)
+
+    output_height = (dL_doutput.shape[0])
+    output_width = (dL_doutput.shape[1])
+
+    for i in range(output_height):
+        for j in range(output_width):
+            # += for the overlapping cases where Gradiuent will be added if the input position is same.
+
+            # gradient_array[tuple(max_positions[i, j])] += dL_doutput[i, j]
+
+            global_row, global_col = max_positions[i, j]
+            gradient_array[global_row, global_col] += dL_doutput[i, j]
+
+    return gradient_array
+
+
+# Forward function Call
+pooled_output, max_positions = max_pool_2d(
+    feature_map,
+    pool_size=2,
+    stride=1
+)
+
+# Backward Function call.
+gradient = max_pool_2d_backward(
+    dL_doutput,
+    max_positions,
+    input_shape=feature_map.shape
+)
+
+print(f"The Gradient is:\n {gradient}")
