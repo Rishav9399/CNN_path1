@@ -1,11 +1,11 @@
 import pytest
 import numpy as np
-from src.layers.pooling import max_pool_2d, max_pool
+from src.layers.pooling import max_pool_2d, max_pool, max_pool_2d_backward
 
 def test_max_pool_2d(feature_map_2d):
 
     # Act: Execute the function
-    actual = max_pool_2d(feature_map_2d, pool_size=2, stride=2)
+    actual, _ = max_pool_2d(feature_map_2d, pool_size=2, stride=2)
 
     # Assert: Define and verify expected output
     expected = np.array([
@@ -82,7 +82,7 @@ def test_invalid_pooling_3d(feature_map_3d, pool_size, stride):
 def test_max_pool_2d_window_equals_input(feature_map_2d):
 
    
-    actual = max_pool_2d(feature_map_2d, pool_size=4, stride=1)
+    actual, _ = max_pool_2d(feature_map_2d, pool_size=4, stride=1)
     expected = np.array([[9]])
 
     np.testing.assert_array_equal(actual, expected)
@@ -92,7 +92,7 @@ def test_max_pool_2d_window_equals_input(feature_map_2d):
 def test_max_pool_2d_pool_size_one(feature_map_2d):
 
    
-    actual = max_pool_2d(feature_map_2d, pool_size=1, stride=1)
+    actual, _ = max_pool_2d(feature_map_2d, pool_size=1, stride=1)
     expected = np.array([
         [1, 3, 2, 4],
         [5, 6, 7, 8],
@@ -112,7 +112,7 @@ def test_max_pool_2d_overlapping_windows():
         [9,  2,  1]
     ])
 
-    actual = max_pool_2d(feature_map, pool_size=2, stride=1)
+    actual, _ = max_pool_2d(feature_map, pool_size=2, stride=1)
     expected = np.array([
         [6, 7],
         [9, 7]
@@ -121,4 +121,31 @@ def test_max_pool_2d_overlapping_windows():
     np.testing.assert_array_equal(actual, expected)
 
     assert actual.shape == (2, 2)
-    
+
+def test_max_pool_2d_backward_non_overlapping(feature_map_2d):
+
+    dL_doutput = np.array([
+        [10, 20],
+        [30, 40]
+    ])
+
+    _ , max_positions = max_pool_2d(
+    feature_map_2d,
+    pool_size=2,
+    stride=2
+    )
+
+    actual = max_pool_2d_backward(
+        dL_doutput,
+        max_positions,
+        input_shape=feature_map_2d.shape
+    )
+
+    expected = np.array([
+        [0,  0,  0,  0],
+        [0, 10,  0, 20],
+        [30, 0,  0,  0],
+        [0,  0,  0, 40]
+    ])
+
+    np.testing.assert_array_equal(actual, expected)
