@@ -1,4 +1,4 @@
-# Cat and Dog CNN — Learning Project
+# CNN From First Principles
 
 This project is a guided introduction to image classification with a convolutional neural network (CNN). The goal is to learn how to prepare labeled images, train a model to distinguish cats from dogs, evaluate its performance, and use it to make predictions.
 
