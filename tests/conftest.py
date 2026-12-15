@@ -7,7 +7,6 @@ import numpy as np
 
 @pytest.fixture
 def feature_map_2d():
-    print("Creating 2D feature map")
     return np.array([
         [1, 3, 2, 4],
         [5, 6, 7, 8],
@@ -17,7 +16,6 @@ def feature_map_2d():
 
 @pytest.fixture
 def feature_map_3d():
-    print("Creating 3D feature map")
     return np.array([
             [
                 [1, 10], [3, 30], [2, 20], [4, 40]
