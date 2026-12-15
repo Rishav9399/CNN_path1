@@ -103,4 +103,22 @@ def test_max_pool_2d_pool_size_one(feature_map_2d):
     np.testing.assert_array_equal(actual, expected)
 
     assert actual.shape == (4, 4)
-        
+
+def test_max_pool_2d_overlapping_windows():
+
+    feature_map = np.array([
+        [1,  3,  2],
+        [5,  6,  7],
+        [9,  2,  1]
+    ])
+
+    actual = max_pool_2d(feature_map, pool_size=2, stride=1)
+    expected = np.array([
+        [6, 7],
+        [9, 7]
+    ])
+
+    np.testing.assert_array_equal(actual, expected)
+
+    assert actual.shape == (2, 2)
+    
