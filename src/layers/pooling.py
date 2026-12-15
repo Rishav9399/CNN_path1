@@ -1,7 +1,5 @@
 import numpy as np
 
-
-
 def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
     if feature_map.ndim != 2:
@@ -20,7 +18,11 @@ def max_pool_2d(feature_map, pool_size = 2,stride = 2):
     output_height = ( feature_map.shape[0] - pool_size ) // stride + 1
     output_width = ( feature_map.shape[1] - pool_size ) // stride + 1
 
-
+    # Max Position Array.
+    max_positions = np.zeros(
+        (output_height, output_width, 2),
+        dtype=np.int32
+    )
 
     ## For the 2D Feature Map Implementation.
     output = np.zeros((output_height, output_width))
@@ -38,10 +40,18 @@ def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
             output[i, j] = np.max(region)
 
-    return output
+            local_flattened_max = np.argmax(region)
 
+            local_max_position = np.unravel_index(local_flattened_max, region.shape)
 
+            local_row, local_col = local_max_position
 
+            global_row = start_row + local_row
+            global_col = start_col + local_col
+
+            max_positions[i, j] = global_row, global_col
+
+    return output, max_positions
 
 def max_pool(feature_map, pool_size = 2, stride = 1):
 
@@ -80,3 +90,20 @@ def max_pool(feature_map, pool_size = 2, stride = 1):
             output[i, j, :] = np.max(region, axis=(0, 1))
 
     return output
+
+## Check If the 2D pooling working correctly as i added the 
+feature_map = np.array([
+    [1, 3, 2, 4],
+    [5, 6, 7, 8],
+    [9, 2, 1, 3],
+    [4, 5, 6, 7]
+])
+
+pooled_output, max_positions = max_pool_2d(
+    feature_map,
+    pool_size=2,
+    stride=2
+)
+
+print("Pooled output:\n", pooled_output)
+print("Global max positions:\n", max_positions)

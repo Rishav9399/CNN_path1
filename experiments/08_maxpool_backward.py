@@ -1,5 +1,6 @@
 import numpy as np
 
+"""
 # Create the matrix A above.
 A = np.array([
     [1, 3],
@@ -36,12 +37,6 @@ feature_map = np.array([
     [7, 2, 9, 3],
     [1, 8, 4, 5]
 ], dtype=np.float32)
-
-"""
-## Stride = 2 and pool_size = 2.
-pool_windows = max_pool(feature_map, pool_size=2, stride=2)
-print(f"Pooled Output Shape: {pool_windows.shape}")
-"""
 
 pool_size = 2
 stride = 2
@@ -89,3 +84,64 @@ for i in range(2):
 print(f"Max_positions:\n {max_positions}")    
 
 print(f"The gradient for the feature_map: {d_feature_map}")
+"""
+
+## IMPLEMENTING THE max pool 2d backward.
+import numpy as np
+
+feature_map = np.array([
+    [1, 3, 2],
+    [5, 6, 7],
+    [9, 2, 1]
+])
+
+
+dL_doutput = np.array([
+    [10, 20],
+    [30, 40]
+])
+
+
+def max_pool_2d_backward(dL_doutput, feature_map, pool_size=2, stride=2):
+
+    gradient_array = np.zeros_like(feature_map)
+
+    # Output dimensions calculation:
+    output_height = (feature_map.shape[0] - pool_size) // stride + 1
+    output_width = (feature_map.shape[1] - pool_size) // stride + 1
+
+    local_max_positions_per_region = np.zeros(
+        (output_height, output_width, 2),
+        dtype=np.int32
+    )
+
+    for i in range(output_height):
+        for j in range(output_width):
+
+            start_row = i * stride
+            start_col = j * stride
+
+            region = feature_map[
+                start_row : start_row + pool_size,
+                start_col : start_col + pool_size
+            ]
+
+            local_flat_index_region = np.argmax(region)
+
+            local_max_position = np.unravel_index(local_flat_index_region, region.shape)
+
+            local_max_positions_per_region[i, j] = local_max_position
+
+            local_row, local_col = local_max_positions_per_region[i, j]
+
+            global_row = start_row + local_row
+            global_col = start_col + local_col
+
+            gradient_array[global_row, global_col] += dL_doutput[i, j]
+
+    return gradient_array, local_max_positions_per_region
+
+global_grad_array, local_position_array = max_pool_2d_backward(dL_doutput, feature_map, pool_size=2, stride=1)
+
+print(f"Local Max Positions are:\n {local_position_array}")
+print(f"Global Gradient Array:\n {global_grad_array}")
