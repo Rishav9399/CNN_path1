@@ -159,3 +159,22 @@ print("Pooled output:\n", pooled_output)
 print("Global max positions:\n", max_positions)
 
 ## ## [ FORWARD_CACHE ==> BACKWARD-GRADIENT ] 3D WORKFLOW.
+def max_pool_3d_backward(dL_doutput, max_positions, input_shape) -> List[int]:
+
+    gradient_array = np.zeros(input_shape)
+
+    output_height = (dL_doutput.shape[0])
+    output_width = (dL_doutput.shape[1])
+    channels = (dL_doutput.shape[2])
+
+    for i in range(output_height):
+        for j in range(output_width):
+            for channel in range(channels):
+                # [ += ] -> for the overlapping cases where Gradiuent will be added if the input position is same.
+
+                # gradient_array[tuple(max_positions[i, j])] += dL_doutput[i, j]
+
+                global_row, global_col = max_positions[i, j, channel]
+                gradient_array[global_row, global_col, channel] += dL_doutput[i, j, channel]
+
+    return gradient_array

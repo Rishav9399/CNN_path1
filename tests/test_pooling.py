@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from src.layers.pooling import max_pool_2d, max_pool, max_pool_2d_backward
+from src.layers.pooling import max_pool_2d, max_pool, max_pool_2d_backward, max_pool_3d_backward
 
 def test_max_pool_2d(feature_map_2d):
 
