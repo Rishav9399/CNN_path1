@@ -1,6 +1,7 @@
 import numpy as np
 from typing import List, Tuple
 
+## MAX_POOLING OPERATION FOR 2D.
 def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
     if feature_map.ndim != 2:
@@ -54,6 +55,7 @@ def max_pool_2d(feature_map, pool_size = 2,stride = 2):
 
     return output, max_positions
 
+## MAX_POOLING OPERATION FOR 3D.
 def max_pool(feature_map, pool_size = 2, stride = 1):
 
     if feature_map.ndim != 3:
@@ -73,6 +75,12 @@ def max_pool(feature_map, pool_size = 2, stride = 1):
 
     channels = feature_map.shape[2]
 
+    # Max-Position Array.
+    max_positions = np.zeros(
+        (output_height, output_width, channels, 2),
+        dtype=np.int32
+    )
+
     ## For 3D Feature Map Implementation.
     output = np.zeros((output_height, output_width, channels))
 
@@ -90,7 +98,29 @@ def max_pool(feature_map, pool_size = 2, stride = 1):
 
             output[i, j, :] = np.max(region, axis=(0, 1))
 
-    return output
+            ## Now we also return the max_positions too.
+            # we have to iterate over channels seperaytely here.
+            for channel in range(channels):
+
+                channel_region = region[
+                    :,
+                    :,
+                    channel
+                ]
+
+                flattened_local_channel_region = np.argmax(channel_region)
+
+                max_local_channel_region = np.unravel_index(flattened_local_channel_region, channel_region.shape)
+
+                local_row, local_col = max_local_channel_region
+
+                global_row = start_row + local_row
+                global_col = start_col + local_col
+
+                max_positions[i, j, channel] = global_row, global_col
+
+
+    return output, max_positions
 
 ## [ FORWARD_CACHE ==> BACKWARD-GRADIENT ] 2D WORKFLOW.
 def max_pool_2d_backward(dL_doutput, max_positions, input_shape) -> List[int]:
@@ -127,3 +157,5 @@ pooled_output, max_positions = max_pool_2d(
 
 print("Pooled output:\n", pooled_output)
 print("Global max positions:\n", max_positions)
+
+## ## [ FORWARD_CACHE ==> BACKWARD-GRADIENT ] 3D WORKFLOW.
