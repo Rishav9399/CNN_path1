@@ -18,7 +18,7 @@ def test_max_pool_2d(feature_map_2d):
 def test_max_pool_3d(feature_map_3d):
 
     # Act: Execute the function
-    actual = max_pool(feature_map_3d, pool_size=2, stride=2)
+    actual, _ = max_pool(feature_map_3d, pool_size=2, stride=2)
     
     # Assert: Define and verify expected output
     expected = np.array([
@@ -215,3 +215,32 @@ def test_max_pool_2d_backward_tied_maximum():
 
     np.testing.assert_array_equal(actual, expected)
     np.testing.assert_array_equal(max_positions, expected_positions)
+
+def test_max_pool_3d_max_positions():
+
+    feature_map = np.array([
+        [[1, 10], [3, 30], [2, 20]],
+        [[5, 50], [6, 60], [7, 70]],
+        [[9, 90], [2, 20], [1, 10]]
+    ])
+
+    _, actual_max_pos = max_pool(
+        feature_map,
+        pool_size=2,
+        stride=1
+    )
+
+    expected_positions = np.array([
+        [
+            [[1, 1], [1, 1]],
+            [[1, 2], [1, 2]]
+        ],
+        [
+            [[2, 0], [2, 0]],
+            [[1, 2], [1, 2]]
+        ]
+    ])
+
+    assert actual_max_pos.shape == (2, 2, 2, 2)
+
+    np.testing.assert_array_equal(actual_max_pos, expected_positions)
