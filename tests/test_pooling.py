@@ -182,4 +182,36 @@ def test_max_pool_2d_backward_overlapping():
     ])
 
     np.testing.assert_array_equal(actual, expected)
-    
+
+def test_max_pool_2d_backward_tied_maximum():
+
+    feature_map = np.array([
+        [5, 5],
+        [1, 2]
+    ])
+
+    dL_doutput = np.array([
+        [10]
+    ])
+
+    _, max_positions = max_pool_2d(
+        feature_map,
+        pool_size=2,
+        stride=1
+    )
+
+    actual = max_pool_2d_backward(
+        dL_doutput,
+        max_positions,
+        input_shape=feature_map.shape
+    )
+
+    expected = np.array([
+        [10, 0],
+        [ 0, 0]
+    ])
+
+    expected_positions = np.array([[[0, 0]]])
+
+    np.testing.assert_array_equal(actual, expected)
+    np.testing.assert_array_equal(max_positions, expected_positions)
