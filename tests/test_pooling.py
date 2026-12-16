@@ -244,3 +244,28 @@ def test_max_pool_3d_max_positions():
     assert actual_max_pos.shape == (2, 2, 2, 2)
 
     np.testing.assert_array_equal(actual_max_pos, expected_positions)
+
+def test_max_pool_3d_backward_non_overlapping(feature_map_3d_back):
+
+    dL_doutput = np.array([
+        [[10, 100]]
+    ])
+    _ , max_positions = max_pool(
+    feature_map_3d_back,
+    pool_size=2,
+    stride=2
+    )
+
+    actual = max_pool_3d_backward(
+        dL_doutput,
+        max_positions,
+        input_shape=feature_map_3d_back.shape
+    )
+
+    expected = np.array([
+        [[0, 0], [0, 0], [0, 0]],
+        [[0, 0], [10, 100], [0, 0]],
+        [[0, 0], [0, 0], [0, 0]]
+    ])
+
+    np.testing.assert_array_equal(actual, expected)
