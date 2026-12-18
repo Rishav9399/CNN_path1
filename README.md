@@ -46,6 +46,9 @@ Preview a batch of images and labels before training. This helps catch preproces
 
 Start with a small, understandable model. Convolution layers learn image features, pooling layers reduce spatial dimensions, and a final classification layer predicts a class. Select the output layer, label encoding, and loss function as a compatible set. Keep the first model simple so it provides a useful baseline.
 
+## NOTE: 
+Learning from First Principles to actually get the intuition right so not just have to think about what going beneath beneath the abstractions.
+
 ### 6. Train the model
 
 1. Train using the training set.
